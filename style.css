@@ -60,9 +60,9 @@ nav {
     background: 
         linear-gradient(#101111, #101111) padding-box,
         var(--gradient-pastel-2) border-box;
-    border: 1px solid transparent;
+    border: 1.5px solid transparent;
     padding: 6px 6px;
-    border-radius: 50px;
+    border-radius: 290px;
     display: flex;
     align-items: center;
 }
@@ -78,9 +78,9 @@ nav ul {
 nav a {
     text-decoration: none;
     color: var(--text-muted);
-    font-size: 0.95rem;
+    font-size: 16px;
     transition: color 0.3s;
-    font-weight: 500;
+    font-weight: 400;
 }
 
 .home-icon-link {
@@ -101,26 +101,44 @@ nav a:not(.home-icon-link):hover {
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 4px;
 }
 
 .hire-btn {
+    position: relative;
     background: var(--gradient-pastel);
     color: #000;
     border: none;
-    padding: 12px 32px;
+    padding: 14px 20px;
     border-radius: 30px;
     font-weight: 500;
-    font-size: 1.1rem;
+    font-size: 16px;
     cursor: pointer;
     transition: opacity 0.3s;
     display: flex;
     align-items: center;
     justify-content: center;
+    z-index: 1;
 }
 
-.hire-btn:hover {
-    opacity: 0.9;
+.hire-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px; /* border thickness */
+    border-radius: inherit;
+    background: linear-gradient(
+        270deg, 
+        #7A87FB 0%, 
+        #FFD49C 100%
+    ); /* opposite gradient */
+    
+    -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+
+    z-index: -1;
 }
 
 .user-avatar {
@@ -132,7 +150,30 @@ nav a:not(.home-icon-link):hover {
     align-items: center;
     justify-content: center;
     position: relative;
+    z-index: 1;
 }
+
+.user-avatar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px; /* border thickness */
+    border-radius: inherit;
+    background: linear-gradient(
+        270deg, 
+        #7A87FB 0%, 
+        #FFD49C 100%
+    ); /* opposite gradient */
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+
+    z-index: -1;
+}
+
 
 .user-avatar::after {
     content: '';
@@ -173,71 +214,62 @@ nav a:not(.home-icon-link):hover {
 }
 
 .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     max-width: 600px;
     z-index: 1;
 }
 
 .hero h1 {
-    font-size: 3rem;
-    font-weight: 500;
+    font-size: 32px;
+    font-weight: 400;
     margin-bottom: 16px;
 }
 
 .hero p {
-    color: var(--text-muted);
+    font-weight: 400;
     margin-bottom: 32px;
-    font-size: 1rem;
-}
-
-.cta-btn {
-    background: var(--gradient-pastel);
-    color: #000;
-    border: none;
-    padding: 12px 32px;
-    border-radius: 30px;
-    font-weight: 500;
-    font-size: 1.1rem;
-    cursor: pointer;
-    transition: opacity 0.3s;
-}
-
-.star {
-    position: absolute;
-    color: #fff;
-    font-size: 1.5rem;
-    animation: twinkle 2s infinite alternate;
-}
-
-@keyframes twinkle {
-    from { opacity: 0.5; transform: scale(0.8); }
-    to { opacity: 1; transform: scale(1.2); }
+    font-size: 16px;
 }
 
 /* Tools Marquee */
 .tools-marquee {
     display: flex;
     justify-content: center;
-    gap: 80px;
-    padding: 40px 0;
-    border-bottom: 1px solid var(--border-color);
+    align-items: center;
+    padding: 60px 0;
+    width: 100%;
     overflow: hidden;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .tool-item {
     display: flex;
     align-items: center;
-    gap: 80px; /* Gap between text and star */
-    color: var(--text-color);
-    font-size: 1.1rem;
+    gap: 80px; /* Adjust spacing as needed */
+    margin-right: 80px; /* Space after the item for the next one */
+}
+
+.tool-item:last-child {
+    margin-right: 0;
+}
+
+.tool-item span:first-child {
+    font-size: 20px;
     font-weight: 400;
+    color: var(--text-color);
 }
 
 .tool-star {
-    font-size: 1.5rem;
-    background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
-    background-clip: text;
+    font-size: 24px;
+    /* Using pastel gradient from root */
+    background: var(--gradient-pastel); 
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
+    color: transparent;
     display: inline-block;
 }
 
@@ -441,6 +473,7 @@ nav a:not(.home-icon-link):hover {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    gap: 38px;
 }
 
 .project-number {
@@ -451,16 +484,14 @@ nav a:not(.home-icon-link):hover {
     align-items: center;
     justify-content: center;
     margin-bottom: 16px;
-    
     position: relative;
     z-index: 1;
-    
-    border: 0.84px solid transparent;
     background: 
         linear-gradient(#0000000D, #0000000D) padding-box,
         linear-gradient(180deg, #7D7D7D -11.69%, rgba(30, 30, 30, 0) 248.28%) border-box;
     backdrop-filter: blur(25.19px);
     -webkit-backdrop-filter: blur(25.19px);
+    border: 0.84px solid #FFFFFF;
 }
 
 .project-number span {
@@ -482,8 +513,9 @@ nav a:not(.home-icon-link):hover {
 }
 
 .project-info h3 {
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: 36px;
+    font-weight: 700;
+
 }
 
 /* Testimonials */
@@ -494,98 +526,256 @@ nav a:not(.home-icon-link):hover {
 }
 
 .testimonials h2 {
-    font-size: 2rem;
+    font-size: 40px;
     margin-bottom: 60px;
     font-weight: 400;
 }
 
 .testimonials-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
 }
 
 .testimonial-card {
-    background: var(--card-bg);
-    padding: 30px;
-    border-radius: 20px;
-    border: 1px solid var(--border-color);
+    background: transparent;
+    padding: 32px 24px;
+    border-radius: 24px;
+    position: relative;
+    /* overflow: hidden; removed to allow glow to be nicer if needed, but safer to keep if inner content spills. Actually better to keep for border mask */
+    overflow: hidden;
 }
+
+/* Gradient border effect focused on top-left */
+.testimonial-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 30px;
+    padding: 1px;
+    /* Gradient matching the screenshot: Gold/Orange top-left fading to Blue/Transparent */
+    background: linear-gradient(135deg, #FFD49C 0%, #7A87FB 40%, rgba(255, 255, 255, 0.1) 100%);
+    -webkit-mask: 
+       linear-gradient(#fff 0 0) content-box, 
+       linear-gradient(#fff 0 0);
+    mask: 
+       linear-gradient(#fff 0 0) content-box, 
+       linear-gradient(#fff 0 0);
+    mask: 
+       linear-gradient(#fff 0 0) content-box, 
+       linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+/* Glow effect top left */
+.testimonial-card::after {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 212, 156, 0.15) 0%, transparent 70%);
+    z-index: 0;
+    pointer-events: none;
+}
+
 
 .client-header {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
+    gap: 16px;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
 }
 
 .client-avatar {
-    width: 40px;
-    height: 40px;
-    background: #555;
+    width: 48px;
+    height: 48px;
+    background: #888;
     border-radius: 50%;
 }
 
+.client-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
 .client-info h4 {
-    font-size: 0.9rem;
-    font-weight: 500;
+    font-size: 16px;
+    font-weight: 400;
+    color: #fff;
 }
 
 .client-info span {
-    font-size: 0.8rem;
-    color: var(--text-muted);
+    font-size: 12px;
+    color: var(--text-color);
+    font-weight: 400;
 }
 
 .quote-icon {
     margin-left: auto;
-    font-size: 1.5rem;
-    color: var(--accent-purple);
+    font-size: 5rem;
+    line-height: 1;
+    font-family: serif;
+    display: flex;
+    gap: 8px; /* Space between quotes */
+    opacity: 1;
+}
+
+.quote-icon span {
+    display: inline-block;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.quote-icon .q1 {
+    /* Gradient for first quote (Gold/Peach) */
+    background-image: linear-gradient(180deg, #FFD49C 0%, #FFAF62 100%);
+}
+
+.quote-icon .q2 {
+    /* Gradient for second quote (Blue/Purple) */
+    background-image: linear-gradient(180deg, #9FA8FF 0%, #7A87FB 100%);
+    transform: none;
 }
 
 .testimonial-card p {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    line-height: 1.6;
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 400;
+    position: relative;
+    z-index: 1;
 }
 
 /* CTA Footer */
 .cta-footer {
-    padding: 100px 40px;
-    text-align: center;
-    position: relative;
-    border-top: 1px solid var(--border-color);
-}
-
-.cta-content {
-    max-width: 600px;
+    padding: 80px 40px;
+    max-width: 1200px;
     margin: 0 auto;
 }
 
+.cta-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cta-content {
+    max-width: 50%;
+    text-align: left;
+}
+
 .cta-content h2 {
-    font-size: 2rem;
-    margin-bottom: 16px;
+    font-size: 40px;
+    margin-bottom: 24px;
     font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 29px;
 }
 
 .cta-content p {
-    color: var(--text-muted);
-    margin-bottom: 32px;
+    margin-bottom: 40px;
+    font-size: 16px;
+    font-weight: 400;
 }
 
-.cta-btn-small {
-    background: #a78bfa;
+.cta-btn-send {
+    position: relative;
+    background: linear-gradient(90deg, #9FA8FF 0%, #FFD49C 100%);
     color: #000;
-    border: none;
-    padding: 10px 24px;
-    border-radius: 24px;
-    font-weight: 600;
+    padding: 10px 28px;
+    border-radius: 100px;
+    font-size: 16px;
+    font-weight: 500;
     cursor: pointer;
+    border: none;
+    z-index: 1;
 }
 
-.footer-decoration .star {
+.cta-btn-send::before {
+    content: "";
     position: absolute;
-    bottom: 20%;
-    right: 20%;
+    inset: 0;
+    padding: 1.5px; /* border thickness */
+    border-radius: inherit;
+    background: linear-gradient(270deg, #9FA8FF 0%, #FFD49C 100%); /* opposite gradient */
+    -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    z-index: -1;
+}
+
+/* CTA Decoration (Grid & Stars) */
+.cta-decoration {
+    position: relative;
+    width: 300px;
+    height: 300px;
+}
+
+.grid-lines {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+}
+
+.v-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.1);
+}
+.v-line:nth-child(1) { left: 0; }
+.v-line:nth-child(2) { left: 50%; }
+.v-line:nth-child(3) { right: 0; }
+
+.h-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+}
+.h-line:nth-child(4) { top: 33%; }
+.h-line:nth-child(5) { top: 66%; }
+
+.cta-decoration .star {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    filter: brightness(100); /* Make them white */
+}
+
+/* Position stars at intersections roughly matching image */
+.star-1 {
+    top: 33%; /* Match h-line 4 */
+    left: 50%; /* Match v-line 2 */
+    transform: translate(-50%, -50%);
+}
+
+.star-2 {
+    top: 66%; /* Match h-line 5 */
+    right: 0; /* Match v-line 3 */
+    transform: translate(50%, -50%); /* Overflow slightly right */
 }
 
 /* Footer */
@@ -593,41 +783,47 @@ footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 40px;
-    border-top: 1px solid var(--border-color);
-    background: #0a0a0a;
+    padding: 40px 60px;
+    background: transparent; /* Seamless with body */
 }
 
 .footer-logo {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-weight: 700;
+    font-weight: 400;
+    font-size: 40px;
 }
 
-.footer-nav {
-    background: rgba(255, 255, 255, 0.05);
-    padding: 8px 16px;
-    border-radius: 30px;
-    border: 1px solid var(--border-color);
-}
-
-.nav-pill {
+/* Nav Pills with Gradient Border */
+.nav-pill-container {
     display: flex;
-    gap: 16px;
+    gap: 40px;
+    padding: 6px 32px;
+    border-radius: 290px;
+    background: 
+        linear-gradient(#050505, #050505) padding-box,
+        linear-gradient(90deg, #FFD49C 0%, #7A87FB 100%) border-box;
+    border: 1.5px solid transparent;
 }
 
 .icon-link {
     text-decoration: none;
     color: var(--text-muted);
-    font-size: 1rem;
+    font-size: 20px;
+    transition: color 0.3s;
+}
+
+.icon-link:hover {
+    color: #fff;
 }
 
 .footer-actions {
     display: flex;
     align-items: center;
-    gap: 16px;
 }
+
+/* Reusing hire-btn but ensuring sizing matches footer context if needed */
 
 /* Responsive */
 @media (max-width: 768px) {
@@ -636,7 +832,7 @@ footer {
     }
     
     nav {
-        display: none; /* Hide nav on mobile for simplicity */
+        display: none;
     }
 
     .hero h1 {
@@ -649,12 +845,8 @@ footer {
     }
 
     .project-card {
-        flex-direction: column;
-        padding: 20px;
-    }
-
-    .project-card.reverse {
-        flex-direction: column;
+        padding: 24px;
+        /* Keep stack from previous fix */
     }
 
     .project-image {
@@ -662,7 +854,31 @@ footer {
         height: 200px;
     }
 
+    .cta-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 60px;
+    }
+    
+    .cta-content {
+        text-align: center;
+    }
+    
+    .cta-content h2 {
+        justify-content: center;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 30px;
+        padding: 40px 20px;
+    }
+    
     .floating-avatars {
         display: none;
+    }
+
+    .testimonials-grid {
+        grid-template-columns: 1fr;
     }
 }
